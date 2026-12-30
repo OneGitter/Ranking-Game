@@ -1,0 +1,21 @@
+.header__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.header__summary {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+/* Laptop */
+@media (min-width: 720px) and (min-height: 561px) {
+  .header__title {
+    font-size: 1.75rem;
+  }
+
+  .header__summary {
+    font-size: 1.0625rem;
+  }
+}

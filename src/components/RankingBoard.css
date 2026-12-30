@@ -1,0 +1,54 @@
+/* Phone: fills the rest of the screen, and the slots share the height equally. */
+
+.ranking-board {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px 12px;
+  background: var(--board);
+  color: white;
+}
+
+.ranking-board__title {
+  display: none; /* no room for it on phones */
+}
+
+.ranking-board__slots {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: minmax(26px, 1fr);
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phone turned sideways: two columns. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .ranking-board__slots {
+    grid-template: repeat(var(--sideways-rows), minmax(26px, 1fr)) / repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 6px 12px;
+  }
+}
+
+/* Laptop: a full-height panel that stays put even if the other side scrolls. */
+@media (min-width: 720px) and (min-height: 561px) {
+  .ranking-board {
+    position: sticky;
+    top: 0;
+    justify-content: center;
+    height: 100dvh;
+    padding: 28px 40px 32px 28px;
+  }
+
+  .ranking-board__title {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .ranking-board__slots {
+    gap: 8px;
+    max-height: 720px;
+  }
+}

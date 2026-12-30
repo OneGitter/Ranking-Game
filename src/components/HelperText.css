@@ -1,0 +1,14 @@
+.helper-text {
+  min-height: 2lh; /* always two lines tall, so nothing moves when the message changes */
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-wrap: pretty; /* avoids leaving a single word on the last line */
+}
+
+/* Laptop */
+@media (min-width: 720px) and (min-height: 561px) {
+  .helper-text {
+    font-size: 1.0625rem;
+  }
+}

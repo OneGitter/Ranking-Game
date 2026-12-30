@@ -1,0 +1,49 @@
+.current-item {
+  --pile-step: 3px; /* how far each card in the pile sticks out */
+
+  display: grid;
+  place-items: center;
+  padding: 4px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  text-align: center;
+}
+
+.current-item__name {
+  font-size: clamp(1.25rem, 3.9dvh, 1.625rem); /* smaller on short screens */
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  animation: name-appears 220ms ease-out;
+}
+
+.current-item__name--long {
+  font-size: 1.125rem;
+}
+
+@keyframes name-appears {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Laptop */
+@media (min-width: 720px) and (min-height: 561px) {
+  .current-item {
+    --pile-step: 5px;
+
+    min-height: clamp(110px, 25dvh, 240px); /* a quarter of the screen's height, within limits */
+    padding: 20px 32px;
+    border-radius: 16px;
+  }
+
+  .current-item__name {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .current-item__name--long {
+    font-size: 1.75rem;
+  }
+}

@@ -1,0 +1,59 @@
+.tooltip {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr); /* the child fills the wrapper, and never outgrows it */
+}
+
+.tooltip__bubble {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 6px); /* narrow windows: above the child */
+  left: 50%;
+  width: max-content;
+  max-width: min(260px, 100%);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Appears after a short pause, so it doesn't flicker as the mouse moves across. */
+@media (hover: hover) {
+  .tooltip:hover .tooltip__bubble {
+    animation: tooltip-appears 120ms ease-out 350ms forwards;
+  }
+}
+
+.tooltip:has(:focus-visible) .tooltip__bubble {
+  animation: tooltip-appears 120ms ease-out 350ms forwards;
+}
+
+@keyframes tooltip-appears {
+  from {
+    opacity: 0;
+    visibility: visible;
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Laptop: to the left of the child, so it doesn't cover the other slots. */
+@media (min-width: 720px) and (min-height: 561px) {
+  .tooltip__bubble {
+    top: 50%;
+    right: calc(100% + 8px);
+    bottom: auto;
+    left: auto;
+    max-width: 190px;
+    transform: translateY(-50%);
+  }
+}

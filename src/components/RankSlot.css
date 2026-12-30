@@ -1,0 +1,124 @@
+.rank-slot {
+  display: grid;
+  /* Lets the text adapt to the slot's height, and stops long names from stretching the slot. */
+  container-type: size;
+}
+
+.rank-slot__button {
+  display: grid;
+  grid-template: minmax(0, 1fr) / 1.5rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.rank-slot__number {
+  align-self: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rank-slot__box {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1.5px dashed var(--board-line);
+  border-radius: 8px;
+}
+
+.rank-slot__text {
+  /* Cuts long names off with "…" after the number of lines in -webkit-line-clamp. */
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: clamp(0.8125rem, 40cqh, 1rem); /* 40% of the slot's height, within limits */
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+/* Taller slots have room for more lines. */
+@container (min-height: 35px) {
+  .rank-slot__text {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@container (min-height: 57px) {
+  .rank-slot__text {
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Empty slots */
+
+.rank-slot--empty .rank-slot__text {
+  color: var(--board-line);
+}
+
+@media (hover: hover) {
+  .rank-slot--empty .rank-slot__button:hover .rank-slot__box {
+    border-color: var(--card);
+    border-style: solid;
+    background: color-mix(in srgb, var(--card) 18%, transparent);
+  }
+}
+
+.rank-slot--empty .rank-slot__button:active .rank-slot__box {
+  background: color-mix(in srgb, var(--card) 35%, transparent);
+}
+
+/* Filled slots */
+
+.rank-slot--filled .rank-slot__button {
+  cursor: default;
+}
+
+.rank-slot--filled .rank-slot__box {
+  border: 1.5px solid var(--card);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  animation: card-lands 200ms ease-out;
+}
+
+@keyframes card-lands {
+  from {
+    transform: scale(1.04);
+  }
+}
+
+/* Keyboard focus */
+
+.rank-slot__button:focus-visible {
+  outline: none;
+}
+
+.rank-slot__button:focus-visible .rank-slot__box {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+/* Laptop */
+@media (min-width: 720px) and (min-height: 561px) {
+  .rank-slot__button {
+    grid-template: minmax(0, 1fr) / 2rem minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .rank-slot__number {
+    font-size: 1.25rem;
+  }
+
+  .rank-slot__box {
+    padding: 0 16px;
+  }
+
+  .rank-slot__text {
+    font-size: 1.0625rem;
+  }
+}

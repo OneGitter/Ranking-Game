@@ -1,0 +1,93 @@
+/*
+  Where everything goes on the screen. There are three layouts, and the other
+  CSS files use the same @media rules to match them:
+
+  1. Phone (the default): the current item on top, the ranking below it.
+  2. Phone turned sideways: side by side, squeezed to fit the low height.
+  3. Laptop: the current item on the left, the ranking on the right.
+*/
+
+.header {
+  grid-area: header;
+}
+
+.how-to-play {
+  grid-area: how-to-play;
+}
+
+.game__play-area {
+  grid-area: play-area;
+}
+
+/* 1. Phone */
+
+.game {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); /* the ranking gets all the height that's left */
+  min-height: 100dvh;
+}
+
+.game__play-side {
+  display: grid;
+  grid-template:
+    'header how-to-play' auto
+    'play-area play-area' auto / minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 10px 16px 12px;
+}
+
+.game__play-area {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* the card, in the middle, takes the spare height */
+  gap: 6px;
+  /* The same height from start to finish, so the ranking stays still. Smaller on short screens. */
+  min-height: clamp(150px, 26.5dvh, 210px);
+}
+
+/* 2. Phone turned sideways */
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .game {
+    grid-template: auto / minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .game__play-side {
+    grid-template-rows: auto 1fr;
+  }
+
+  .game__play-area {
+    align-self: stretch;
+    min-height: 0;
+  }
+}
+
+/* 3. Laptop */
+
+@media (min-width: 720px) and (min-height: 561px) {
+  .game {
+    grid-template: auto / minmax(0, 1fr) clamp(320px, 38vw, 560px);
+  }
+
+  .game__play-side {
+    grid-template:
+      'header' auto
+      'play-area' 1fr
+      'how-to-play' auto / minmax(0, 560px);
+    justify-content: center;
+    gap: clamp(12px, 3dvh, 24px); /* tighter in short windows, so everything fits */
+    padding: clamp(16px, 4dvh, 36px) 48px;
+  }
+
+  .game__play-area {
+    gap: 12px;
+    min-height: 0;
+  }
+}
+
+/* Leaves a gap next to the ranking, so its tooltips don't cover the current item. */
+@media (min-width: 1024px) and (min-height: 561px) {
+  .game__play-side {
+    padding-right: 220px;
+  }
+}

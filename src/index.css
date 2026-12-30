@@ -1,0 +1,59 @@
+/* Colours, font and page-wide basics. Change the look of the whole game here. */
+
+:root {
+  --paper: #f3f5ef; /* page background */
+  --ink: #16241f; /* main text, tooltips and buttons */
+  --ink-soft: #4d5d56; /* helper text */
+  --board: #1e4d40; /* ranking panel */
+  --board-line: #8fb5a8; /* outline and label of empty slots */
+  --card: #ffc83d; /* the current item, and every item already ranked */
+  --card-edge: #b87a00; /* thin lines between the cards in the pile */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Rubik Variable', system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation; /* stops quick taps from zooming the page on phones */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text that only screen readers should get. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* For people who ask their device to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+  }
+}

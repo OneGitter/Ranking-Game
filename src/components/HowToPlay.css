@@ -1,0 +1,74 @@
+/* Phone: a button that opens the steps in a pop-up below the header. */
+
+.how-to-play__button {
+  min-width: 6.75rem; /* the same width for "How to play" and "Close" */
+  padding: 8px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.how-to-play__button:focus-visible {
+  outline: 3px solid var(--board);
+  outline-offset: 2px;
+}
+
+.how-to-play__backdrop {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.how-to-play__steps {
+  display: none;
+  position: fixed;
+  z-index: 3;
+  inset: 58px 10px auto; /* distance from the top, the sides and the bottom of the screen */
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.how-to-play--open .how-to-play__steps {
+  display: block;
+}
+
+.how-to-play--open .how-to-play__button {
+  position: relative;
+  z-index: 3; /* keeps "Close" above the backdrop */
+}
+
+.how-to-play__title {
+  margin-bottom: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.how-to-play__list {
+  display: grid;
+  gap: 4px;
+  padding-left: 1.25em;
+  color: var(--ink-soft);
+}
+
+.how-to-play__list li::marker {
+  font-weight: 600;
+}
+
+/* Laptop: the steps are always visible, so the button and pop-up aren't needed. */
+@media (min-width: 720px) and (min-height: 561px) {
+  .how-to-play__button,
+  .how-to-play__backdrop {
+    display: none;
+  }
+
+  .how-to-play__steps {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+  }
+}
