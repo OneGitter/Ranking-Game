@@ -25,6 +25,7 @@
   display: grid;
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); /* the ranking gets all the height that's left */
   min-height: 100dvh;
+  overflow: clip; /* dragging an item past the edge doesn't make the page scroll */
 }
 
 .game__play-side {
@@ -43,6 +44,27 @@
   gap: 6px;
   /* The same height from start to finish, so the ranking stays still. Smaller on short screens. */
   min-height: clamp(150px, 26.5dvh, 210px);
+}
+
+/* Fixed rows, so that the restart question can cover the last two without moving them */
+.game__status {
+  grid-area: 1 / 1;
+}
+
+.game__play-area > .current-item {
+  grid-area: 2 / 1;
+}
+
+.game__play-area > .helper-text {
+  grid-area: 3 / 1;
+}
+
+/* The line above the current item: progress on the left, the hard mode toggle on the right */
+.game__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 /* 2. Phone turned sideways */

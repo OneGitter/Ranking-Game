@@ -20,15 +20,15 @@ const PILE_SPACE = `calc(${RANK_COUNT - 1} * var(--pile-step) + 1px)`;
 // Names with more letters than this get smaller text, so the card doesn't grow.
 const LONG_NAME_LENGTH = 40;
 
-// The card with the item you have to rank now.
-export default function CurrentItem({ item, cardsLeft }) {
+// The card with the item you have to rank now. "isOnHold" fades it while a ranked item is being moved.
+export default function CurrentItem({ item, cardsLeft, isOnHold }) {
   const isLong = item.length > LONG_NAME_LENGTH;
   const nameClass = isLong ? 'current-item__name current-item__name--long' : 'current-item__name';
 
   const pileStyle = { boxShadow: getPileShadow(cardsLeft), marginBottom: PILE_SPACE };
 
   return (
-    <div className="current-item" style={pileStyle}>
+    <div className={isOnHold ? 'current-item current-item--on-hold' : 'current-item'} style={pileStyle}>
       {/* A new key makes React redraw the name, which replays its entrance animation. */}
       <p key={item} className={nameClass}>
         {item}

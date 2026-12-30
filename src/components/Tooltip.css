@@ -7,10 +7,10 @@
 .tooltip__bubble {
   position: absolute;
   z-index: 1;
-  bottom: calc(100% + 6px); /* narrow windows: above the child */
-  left: 50%;
+  right: 0;
+  bottom: calc(100% + 8px);
   width: max-content;
-  max-width: min(260px, 100%);
+  max-width: 260px;
   padding: 8px 12px;
   border-radius: 8px;
   background: var(--ink);
@@ -18,7 +18,6 @@
   font-size: 0.875rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
-  transform: translateX(-50%);
   pointer-events: none;
   visibility: hidden;
 }
@@ -46,13 +45,12 @@
   }
 }
 
-/* Laptop: to the left of the child, so it doesn't cover the other slots. */
+/* Laptop: the ranking's tooltips go to the left, so they don't cover the other slots. */
 @media (min-width: 720px) and (min-height: 561px) {
-  .tooltip__bubble {
+  .tooltip--left .tooltip__bubble {
     top: 50%;
     right: calc(100% + 8px);
     bottom: auto;
-    left: auto;
     max-width: 190px;
     transform: translateY(-50%);
   }

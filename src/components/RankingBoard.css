@@ -8,6 +8,15 @@
   color: white;
 }
 
+/* "inert" is set while the ranking is paused. */
+.ranking-board[inert] .ranking-board__slots {
+  opacity: 0.5;
+}
+
+.ranking-board--dragging .tooltip__bubble {
+  display: none;
+}
+
 .ranking-board__title {
   display: none; /* no room for it on phones */
 }
@@ -19,6 +28,7 @@
   gap: 4px;
   padding: 0;
   list-style: none;
+  transition: opacity 150ms;
 }
 
 /* Phone turned sideways: two columns. */

@@ -55,5 +55,6 @@ button {
   *::before,
   *::after {
     animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }

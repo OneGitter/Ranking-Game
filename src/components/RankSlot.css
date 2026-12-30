@@ -13,9 +13,12 @@
   border: 0;
   background: none;
   text-align: left;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .rank-slot__number {
+  grid-area: 1 / 1;
   align-self: center;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -23,8 +26,10 @@
 }
 
 .rank-slot__box {
+  grid-area: 1 / 2;
   display: flex;
   align-items: center;
+  gap: 8px;
   padding: 0 12px;
   border: 1.5px dashed var(--board-line);
   border-radius: 8px;
@@ -90,6 +95,59 @@
   from {
     transform: scale(1.04);
   }
+}
+
+/* Ranked items that can be moved, when hard mode is off */
+
+.rank-slot--movable .rank-slot__button {
+  cursor: grab;
+  touch-action: none; /* a finger on the item drags it, instead of scrolling the page */
+}
+
+/* Six dots, the usual sign for something you can drag */
+.rank-slot--movable .rank-slot__box::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 15px;
+  margin-left: auto;
+  background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 0 / 5px 5px;
+  opacity: 0.6;
+}
+
+/* An item that was picked, waiting for its new slot */
+.rank-slot--picked .rank-slot__box {
+  background: none;
+  color: var(--card);
+}
+
+/* An item being dragged. It follows the pointer and leaves an empty outline behind. */
+.rank-slot--dragging {
+  position: relative;
+  z-index: 2;
+}
+
+.rank-slot--dragging .rank-slot__button {
+  cursor: grabbing;
+}
+
+.rank-slot--dragging .rank-slot__button::after {
+  content: '';
+  grid-area: 1 / 2;
+  border: 1.5px dashed var(--board-line);
+  border-radius: 8px;
+}
+
+.rank-slot--dragging .rank-slot__box {
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+  animation: none; /* its landing animation would hold it back */
+  pointer-events: none; /* lets the game see which slot is underneath */
+}
+
+/* The slot under a dragged item, where it will land */
+.rank-slot--drop-target .rank-slot__box {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
 /* Keyboard focus */

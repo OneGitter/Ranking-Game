@@ -1,0 +1,55 @@
+.start-screen {
+  display: grid;
+  grid-row: 1 / -1; /* takes over the whole play area */
+  align-content: center;
+  gap: 10px;
+}
+
+.start-screen__mode {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  transition: background 150ms;
+}
+
+.start-screen__mode--hard {
+  border-color: var(--board);
+  background: color-mix(in srgb, var(--board) 12%, transparent);
+}
+
+.start-screen__effect {
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.start-screen__note {
+  color: var(--ink-soft);
+}
+
+/* Laptop */
+@media (min-width: 720px) and (min-height: 561px) {
+  .start-screen {
+    gap: 20px;
+  }
+
+  .start-screen__mode {
+    gap: 4px;
+    padding: 24px 28px;
+    border-width: 3px;
+    border-radius: 16px;
+    font-size: 1.0625rem;
+  }
+
+  .start-screen__effect {
+    margin-top: 8px;
+  }
+
+  .start-screen .button {
+    padding-block: 14px;
+    font-size: 1.125rem;
+  }
+}

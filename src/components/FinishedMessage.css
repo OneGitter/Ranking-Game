@@ -1,7 +1,6 @@
 .finished-message {
   display: grid;
   align-content: center;
-  justify-items: start;
   gap: 6px;
   grid-row: 1 / -1; /* takes over the whole play area */
 }
@@ -12,27 +11,12 @@
   line-height: 1.15;
 }
 
-.finished-message__text {
-  color: var(--ink-soft);
-}
-
-.finished-message__button {
-  margin-top: 6px;
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--ink);
-  color: white;
-  font-weight: 600;
-}
-
-.finished-message__button:hover {
-  background: var(--board);
-}
-
-.finished-message__button:focus-visible {
-  outline: 3px solid var(--board);
-  outline-offset: 3px;
+.finished-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 4px;
 }
 
 /* Laptop */
@@ -45,12 +29,8 @@
     font-size: clamp(2rem, 3.5vw, 2.75rem);
   }
 
-  .finished-message__text {
-    font-size: 1.125rem;
-  }
-
-  .finished-message__button {
-    margin-top: 12px;
-    font-size: 1.0625rem;
+  .finished-message__actions {
+    gap: 12px 28px;
+    margin-top: 8px;
   }
 }
