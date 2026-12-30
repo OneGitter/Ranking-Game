@@ -1,0 +1,50 @@
+# Builds the game and publishes it to GitHub Pages every time main is pushed.
+# It can also be started by hand from the repository's Actions tab.
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# What this workflow may do: read the code, and publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If two pushes come close together, only the newest one is published.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build the game
+        run: npm run build
+
+      - name: Upload the built game
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Publish it
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -12,7 +12,15 @@ npm run dev
 Then open the address it prints, usually http://localhost:5173.
 
 To play on your phone, run `npm run dev -- --host` instead. Then open the "Network" address
-on a phone that's on the same Wi-Fi.
+on a phone that's on the same Wi-Fi. Only one of these can run at a time, so stop the other first.
+
+## Publish it
+
+Every push to `main` builds the game and publishes it to GitHub Pages, at
+https://onegitter.github.io/Ranking-Game/. The steps are in `.github/workflows/deploy.yml`, and
+the repository's Actions tab shows how each one went.
+
+This needs one setting on GitHub: under Settings > Pages, "Source" has to be "GitHub Actions".
 
 ## Change the things to rank
 
